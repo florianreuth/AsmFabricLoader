@@ -80,7 +80,7 @@ public final class ClassTransform {
             for (final TransformerManager manager : modsToJavaTransformers.values()) {
                 manager.hookInstrumentation(instrumentation);
             }
-            AFLConstants.LOGGER.error("KnotClassLoader, you fool! You fell victim to one of the classic blunders!");
+            AFLConstants.LOGGER.info("Hooked instrumentation for " + modsToJavaTransformers.size() + " mod" + (modsToJavaTransformers.size() != 1 ? "s" : ""));
         } catch (Exception e) {
             AFLConstants.LOGGER.error("Failed to hook instrumentation", e);
         }

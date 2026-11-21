@@ -42,13 +42,13 @@ public class AsmFabricLoader {
         if (loader != null) {
             throw new IllegalStateException("AsmFabricLoader is already installed");
         }
-        AFLConstants.LOGGER.error("no good? no, this man is definitely up to evil.");
+        AFLConstants.LOGGER.info("Installing AsmFabricLoader");
         loader = new AsmFabricLoader();
     }
 
     public AsmFabricLoader() {
         EarlyRiser.invokeEntrypoints(PrePrePreLaunchEntrypoint.getEntrypointName(),
-                PrePrePreLaunchEntrypoint.class, PrePrePreLaunchEntrypoint::onLanguageAdapterLaunch);
+            PrePrePreLaunchEntrypoint.class, PrePrePreLaunchEntrypoint::onLanguageAdapterLaunch);
 
         final Collection<ModContainer> mods = FabricLoader.getInstance().getAllMods();
 
