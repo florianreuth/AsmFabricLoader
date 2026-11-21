@@ -139,6 +139,9 @@ you to transform classes directly without using Mixins.
 
 AsmFabricLoader uses tiny mappings internally to remap Minecraft classes for transformers.
 
+Mappings are only needed for Minecraft versions below 26.1. Since 26.1 the game is no longer obfuscated, so mappings
+are neither loaded nor required there. They are also not loaded in development environments.
+
 AsmFabricLoader itself **does not** ship these mappings. Your mod has to provide the Tiny mappings file so that AFL can
 load it at runtime.
 
@@ -257,6 +260,19 @@ To register your json file, you have to add the following to your `fabric.mod.js
 }
 ```
 
+You can also register multiple config files using an array:
+
+```json
+{
+    "custom": {
+        "afl:classtransform": [
+            "<modid>.classtransform.json",
+            "<modid>.other.classtransform.json"
+        ]
+    }
+}
+```
+
 ### Environments
 
 AsmFabricLoader allows you to limit the execution of all the features to specific environments. This can be useful if
@@ -277,14 +293,14 @@ This snippet will only apply the unmixer if the mod is loaded on the client:
 
 There are a few system properties you can enable to debug AsmFabricLoader:
 
-```-DAsmFabricLoader.debug=true``` will print a lot of useful debug information including loading states
+```-Dasmfabricloader.debug=true``` will print a lot of useful debug information including loading states
 
 ```-Dclasstransform.dumpClasses=``` will dump all classes transformed by ClassTransform to `run directory` /
 `classtransform`
 
 ### Testing
 
-The `TestMod` submodule contains a Fabric mod to test various features of AsmFabricLoader. You can run the tests by
+The `asmfabricloader-test-mod` submodule contains a Fabric mod to test various features of AsmFabricLoader. You can run the tests by
 building both root project and the test mod project and then running them in a production environment.
 
 A test running successfully will be indicated by the following message in the console:

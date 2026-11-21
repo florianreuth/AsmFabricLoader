@@ -47,8 +47,7 @@ public class AsmFabricLoader {
     }
 
     public AsmFabricLoader() {
-        EarlyRiser.invokeEntrypoints(PrePrePreLaunchEntrypoint.getEntrypointName(),
-            PrePrePreLaunchEntrypoint.class, PrePrePreLaunchEntrypoint::onLanguageAdapterLaunch);
+        EarlyRiser.invokeEntrypoints(PrePrePreLaunchEntrypoint.getEntrypointName(), PrePrePreLaunchEntrypoint.class, PrePrePreLaunchEntrypoint::onLanguageAdapterLaunch);
 
         final Collection<ModContainer> mods = FabricLoader.getInstance().getAllMods();
 
